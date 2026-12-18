@@ -5,6 +5,14 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Upcoming Release v1.57.4 (not yet published)
+
+### Changed
+- Updated centrally managed Microsoft ASP.NET Core and Extensions packages from 10.0.14 to 10.0.16.
+
+### Security
+- Updated `Microsoft.Extensions.Configuration.Json` to 10.0.16, resolving vulnerable `System.Text.Json` 10.0.14 to 10.0.16 on `net9.0`. NuGet reported no vulnerable packages across all projects after restore. `Microsoft.Extensions.Validation` was not present in any resolved project graph.
+
 ## Release v1.57.3 (Current)
 ### Added
 - `PathPrompt`: a filesystem path prompt with existence validation and Tab auto-completion. New public API includes `PathPrompt` (`WithBaseDirectory`, `WithPathKind`, `WithExtensions`, `WithDefaultValue`, `WithErrorMessage`, `WithPromptStyle`, `MustExist`, `IncludeHidden`, `Show`, `ShowAsync`) and the `PathKind` enum (`Any`, `File`, `Directory`). The prompt reuses the existing `HistoryTextPrompt<T>` low-level input and auto-complete infrastructure.
